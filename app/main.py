@@ -10,6 +10,7 @@ from pydantic import BaseModel
 from prometheus_client import Counter, generate_latest, CONTENT_TYPE_LATEST, Histogram
 from starlette.responses import Response
 
+
 # --- Structured JSON Logging (ELK-ready) ---
 class JsonFormatter(logging.Formatter):
     def format(self, record):
