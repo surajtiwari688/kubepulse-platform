@@ -1,0 +1,41 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kubepulse-api
+  namespace: default
+  labels:
+    app: kubepulse-api
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: kubepulse-api
+  template:
+    metadata:
+      labels:
+        app: kubepulse-api
+    spec:
+      containers:
+        - name: kubepulse-api
+          image: ghcr.io/surajtiwari688/kubepulse-platform/kubepulse-api:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 8000
+          env:
+            - name: OLLAMA_BASE_URL
+              value: "http://host.docker.internal:11434"
+            - name: OLLAMA_MODEL
+              value: "llama3.2:latest"
+          resources:
+            requests:
+              memory: "128Mi"
+              cpu: "100m"
+            limits:
+              memory: "256Mi"
+              cpu: "500m"
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 5
+            periodSeconds: 10
